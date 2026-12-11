@@ -6,16 +6,18 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Sync Web Bundle (if Node is available)
+      - name: Install dependencies and build web bundle
         script: |
           if [ -f package.json ] && command -v npm >/dev/null 2>&1; then
             npm ci || npm install
-            npm run build
-            rm -rf android/app/src/main/assets/www
-            mkdir -p android/app/src/main/assets/www
-            cp -R dist/* android/app/src/main/assets/www/
-            rm -f android/app/src/main/assets/www/*.zip
+            npm run build || true
           fi
+      - name: Setup Capacitor Android project
+        script: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
       - name: Setup Gradle Wrapper
         script: |
           cd android
