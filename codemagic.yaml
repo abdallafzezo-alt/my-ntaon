@@ -14,6 +14,10 @@ workflows:
           fi
       - name: Setup Capacitor Android project
         script: |
+          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
+            npx --yes @capacitor/cli init "Mostaqbalak" "com.mostaqbalak.app" --web-dir="dist" || true
+          fi
+          npm install --no-save @capacitor/cli @capacitor/android
           if [ ! -d "android" ]; then
             npx cap add android
           fi
