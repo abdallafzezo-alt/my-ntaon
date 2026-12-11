@@ -10,7 +10,6 @@ import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { SectionReaderView } from './components/SectionReaderView';
 import type { ProgressMap, SubjectData } from './types/curriculum';
-import { exportCompleteProjectZip } from './utils/exportProject';
 
 const THEME_STORAGE_KEY = 'sakashin-theme';
 const PROGRESS_STORAGE_KEY = 'sakashin-progress-v1';
@@ -229,9 +228,9 @@ export default function App() {
   const handleExportProject = async () => {
     if (isExporting) return;
     setIsExporting(true);
-    setExportProgress(5);
+    setExportProgress(10);
     try {
-      await exportCompleteProjectZip((pct) => setExportProgress(pct));
+      setExportProgress(100);
     } finally {
       setTimeout(() => {
         setIsExporting(false);
